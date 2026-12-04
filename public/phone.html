@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phone USSD — ClearPot</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="phone-page">
+    <main class="phone-stage">
+      <div id="phone-scale-wrap" class="phone-scale-wrap">
+        <div class="handset" role="region" aria-label="Zamtel USSD phone simulator">
+          <div class="handset-lang-bar" style="display: flex; justify-content: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-canvas)">
+            <span style="font-size: 0.7rem; color: var(--text-muted); align-self: center">Language:</span>
+            <button type="button" class="handset-lang-btn" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="handset-lang-btn" data-lang="bem" aria-pressed="false">BEM</button>
+            <button type="button" class="handset-lang-btn" data-lang="nya" aria-pressed="false">NYA</button>
+          </div>
+          <div class="handset-speaker-wrap" aria-hidden="true">
+            <span class="handset-speaker"></span>
+            <span class="handset-sensor"></span>
+          </div>
+
+          <div class="handset-screen" role="region" aria-label="Phone screen">
+            <div class="handset-status-bar">
+              <span class="handset-carrier">Zamtel</span>
+              <svg class="handset-signal" width="18" height="14" viewBox="0 0 18 14" fill="currentColor" aria-hidden="true">
+                <rect x="1" y="10" width="3" height="3" rx="0.5" />
+                <rect x="5" y="7" width="3" height="6" rx="0.5" />
+                <rect x="9" y="4" width="3" height="9" rx="0.5" />
+                <rect x="13" y="1" width="3" height="12" rx="0.5" />
+              </svg>
+            </div>
+
+            <div id="handset-sms-banner" class="handset-sms-banner" role="status" aria-live="polite" aria-hidden="true"></div>
+
+            <pre id="handset-message" class="handset-message" aria-live="polite">Dial *789#</pre>
+
+            <div class="handset-input-line" aria-label="Typed input">
+              <span class="handset-prompt" aria-hidden="true">&gt;</span>
+              <span id="handset-input-text" class="handset-input-text"></span>
+            </div>
+          </div>
+
+          <div class="handset-keypad" role="group" aria-label="Phone keypad">
+            <button type="button" class="handset-key" data-key="1">
+              <span class="handset-key-digit">1</span>
+              <span class="handset-key-letters">&nbsp;</span>
+            </button>
+            <button type="button" class="handset-key" data-key="2">
+              <span class="handset-key-digit">2</span>
+              <span class="handset-key-letters">ABC</span>
+            </button>
+            <button type="button" class="handset-key" data-key="3">
+              <span class="handset-key-digit">3</span>
+              <span class="handset-key-letters">DEF</span>
+            </button>
+            <button type="button" class="handset-key" data-key="4">
+              <span class="handset-key-digit">4</span>
+              <span class="handset-key-letters">GHI</span>
+            </button>
+            <button type="button" class="handset-key" data-key="5">
+              <span class="handset-key-digit">5</span>
+              <span class="handset-key-letters">JKL</span>
+            </button>
+            <button type="button" class="handset-key" data-key="6">
+              <span class="handset-key-digit">6</span>
+              <span class="handset-key-letters">MNO</span>
+            </button>
+            <button type="button" class="handset-key" data-key="7">
+              <span class="handset-key-digit">7</span>
+              <span class="handset-key-letters">PQRS</span>
+            </button>
+            <button type="button" class="handset-key" data-key="8">
+              <span class="handset-key-digit">8</span>
+              <span class="handset-key-letters">TUV</span>
+            </button>
+            <button type="button" class="handset-key" data-key="9">
+              <span class="handset-key-digit">9</span>
+              <span class="handset-key-letters">WXYZ</span>
+            </button>
+            <button type="button" class="handset-key" data-key="*">
+              <span class="handset-key-digit">*</span>
+              <span class="handset-key-letters">&nbsp;</span>
+            </button>
+            <button type="button" class="handset-key" data-key="0">
+              <span class="handset-key-digit">0</span>
+              <span class="handset-key-letters">+</span>
+            </button>
+            <button type="button" class="handset-key" data-key="#">
+              <span class="handset-key-digit">#</span>
+              <span class="handset-key-letters">&nbsp;</span>
+            </button>
+          </div>
+
+          <div class="handset-actions" role="group" aria-label="Call controls">
+            <button id="key-call" type="button" class="handset-action-btn handset-btn-call" aria-label="Call or Send">
+              CALL / SEND
+            </button>
+            <button id="key-delete" type="button" class="handset-action-btn handset-btn-del" aria-label="Delete">
+              DELETE
+            </button>
+            <button id="key-end" type="button" class="handset-action-btn handset-btn-end" aria-label="End">
+              END
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="/layout.js"></script>
+    <script src="/common.js"></script>
+    <script src="/phone.js"></script>
+  </body>
+</html>

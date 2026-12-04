@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZRA Officer View — ClearPot</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="page-header">
+        <div>
+          <div class="page-title-row">
+            <h1 class="page-title">ZRA Officer View</h1>
+            <span class="role-chip">ZRA Officer</span>
+          </div>
+          <p class="page-subtitle">Who has paid turnover tax, and who hasn't.</p>
+        </div>
+      </section>
+
+      <div class="tabs-bar" role="tablist" aria-label="ZRA views">
+        <button id="tab-btn-overview" class="tab-btn" type="button" role="tab" aria-selected="true" aria-controls="tab-overview" tabindex="0">
+          Overview
+        </button>
+        <button id="tab-btn-taxpayers" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-taxpayers" tabindex="-1">
+          Taxpayers
+        </button>
+        <button id="tab-btn-followup" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-followup" tabindex="-1">
+          Follow-up list
+        </button>
+      </div>
+
+      <!-- Tab 1: Overview -->
+      <section id="tab-overview" role="tabpanel" aria-labelledby="tab-btn-overview">
+        <section class="grid-4" style="margin-bottom: 18px" aria-label="ZRA key metrics">
+          <article id="tile-ontime-rate" class="kpi-card">
+            <p class="kpi-label">On-time rate</p>
+            <p id="kpi-ontime-rate" class="kpi-value">0%</p>
+            <p id="kpi-ontime-split" class="kpi-sub">0 on time · 0 late</p>
+          </article>
+          <article id="tile-new-regs" class="kpi-card">
+            <p class="kpi-label">New registrations (30 days)</p>
+            <p id="kpi-new-regs" class="kpi-value">0</p>
+            <p id="kpi-total-traders" class="kpi-sub">Total registered: 0</p>
+          </article>
+          <article id="tile-total-remitted" class="kpi-card">
+            <p class="kpi-label">Total remitted (simulated)</p>
+            <p id="kpi-total-remitted" class="kpi-value">K0</p>
+            <p class="kpi-sub">Across all markets</p>
+          </article>
+          <article id="tile-followup-count" class="kpi-card">
+            <p class="kpi-label">Not paid or late</p>
+            <p id="kpi-followup-count" class="kpi-value">0</p>
+            <p class="kpi-sub">Taxpayers needing follow-up</p>
+          </article>
+        </section>
+
+        <section class="panel" aria-label="On-time rate by market">
+          <div class="panel-header">
+            <h2 class="panel-title">On-time rate by market</h2>
+            <span class="meta-line">Percentage of filings paid on time</span>
+          </div>
+          <div id="market-svg-chart"></div>
+        </section>
+      </section>
+
+      <!-- Tab 2: Taxpayers -->
+      <section id="tab-taxpayers" role="tabpanel" aria-labelledby="tab-btn-taxpayers" hidden>
+        <section class="panel" aria-label="Taxpayer directory">
+          <div class="filter-row">
+            <div class="filter-search">
+              <label for="zra-search-input" class="field-label">Search</label>
+              <input
+                id="zra-search-input"
+                type="text"
+                class="input"
+                placeholder="Search name, TPIN or market"
+              />
+            </div>
+            <div>
+              <label for="zra-status-filter" class="field-label">Status</label>
+              <select id="zra-status-filter" class="select" style="min-width: 160px">
+                <option value="all">All</option>
+                <option value="On time">On time</option>
+                <option value="Partial">Partial</option>
+                <option value="Late">Late</option>
+                <option value="Not paid">Not paid</option>
+              </select>
+            </div>
+            <span id="zra-table-count" class="meta-line mono" style="padding-bottom: 10px">0 taxpayers</span>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Taxpayer &amp; market</th>
+                  <th>TPIN</th>
+                  <th>Status</th>
+                  <th>Credit Score</th>
+                  <th>Last 3 months</th>
+                  <th class="num-col">Total paid</th>
+                </tr>
+              </thead>
+              <tbody id="taxpayers-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- Tab 3: Follow-up list -->
+      <section id="tab-followup" role="tabpanel" aria-labelledby="tab-btn-followup" hidden>
+        <section class="panel" aria-label="Taxpayers needing follow-up">
+          <div class="panel-header">
+            <h2 class="panel-title">Follow-up list (Late &amp; Not paid)</h2>
+            <span id="followup-count-label" class="meta-line mono">Sorted by amount owed</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Taxpayer &amp; market</th>
+                  <th>TPIN</th>
+                  <th>Status</th>
+                  <th>Credit Score</th>
+                  <th>Last 3 months</th>
+                  <th class="num-col">Est. owed</th>
+                  <th class="num-col">Total paid</th>
+                </tr>
+              </thead>
+              <tbody id="followup-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- Right Side Panel for Taxpayer Receipts -->
+    <div id="zra-drawer-backdrop" class="zra-drawer-backdrop" hidden></div>
+    <aside
+      id="zra-drawer"
+      class="zra-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-taxpayer-name"
+      hidden
+    >
+      <div class="zra-drawer-header">
+        <div>
+          <p class="panel-kicker" style="margin-bottom: 4px">ZRA Taxpayer Receipts (Simulated)</p>
+          <h2 id="drawer-taxpayer-name" class="panel-title" style="font-size: 1.25rem">Taxpayer</h2>
+          <div id="drawer-taxpayer-meta" class="meta-line" style="margin-top: 4px"></div>
+        </div>
+        <button id="drawer-close-btn" class="zra-drawer-close" type="button" aria-label="Close panel">&times;</button>
+      </div>
+      <div class="zra-drawer-body">
+        <div id="drawer-summary-box" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle)">
+          <div>
+            <div style="font-size: 0.82rem; color: var(--text-muted)">Filing Status</div>
+            <div id="drawer-status-wrap" style="margin-top: 4px"></div>
+          </div>
+          <div style="text-align: right">
+            <div style="font-size: 0.82rem; color: var(--text-muted)">Total Paid</div>
+            <div id="drawer-total-paid" class="mono" style="font-size: 1.35rem; font-weight: 800; color: var(--navy-900)">K0.00</div>
+          </div>
+        </div>
+
+        <h3 style="margin: 0 0 10px; font-size: 0.96rem; color: var(--navy-900)">Payment History &amp; Receipts</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>ZRA Reference</th>
+                <th class="num-col">Paid</th>
+                <th style="text-align: right">Receipt</th>
+              </tr>
+            </thead>
+            <tbody id="drawer-payments-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </aside>
+
+    <footer class="sandbox-footer">
+      <span class="sandbox-notice">Sandbox: Zamtel Money, ZRA payment and return filing are simulated.</span>
+      <span class="meta-line">ZRA Officer View · Click any taxpayer row for receipts</span>
+    </footer>
+
+    <script src="/layout.js"></script>
+    <script src="/common.js"></script>
+    <script src="/zra.js"></script>
+  </body>
+</html>

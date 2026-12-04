@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lender Consent View — ClearPot</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="page-header">
+        <div>
+          <div class="page-title-row">
+            <h1 class="page-title">Lender Consent View</h1>
+            <span class="role-chip">Lender Credit Officer</span>
+          </div>
+          <p class="page-subtitle">
+            Inspect a trader's consented tax record separately from self-reported sales.
+          </p>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-bottom: 18px" aria-label="Share code verification">
+        <form id="verify-form" style="display: grid; grid-template-columns: 210px 1fr auto; gap: 14px; align-items: end">
+          <div>
+            <label for="code-input" class="field-label">6-Digit Share Code</label>
+            <input
+              id="code-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              class="input code-input"
+              placeholder="000000"
+              required
+            />
+          </div>
+          <div>
+            <label for="viewer-input" class="field-label">Lender / Viewer Name (Logged to Trader)</label>
+            <input
+              id="viewer-input"
+              type="text"
+              class="input"
+              value="Demo Microfinance Ltd"
+              maxlength="80"
+              required
+            />
+          </div>
+          <div>
+            <button id="verify-submit-btn" type="submit" class="btn btn-primary" style="width: 100%; min-height: 46px">
+              Verify &amp; View Record
+            </button>
+          </div>
+        </form>
+
+        <div id="verify-error" class="status-box flagged" style="display: none; margin-top: 14px" role="alert">
+          <strong id="verify-error-text"></strong>
+        </div>
+      </section>
+
+      <section id="empty-state" class="panel" style="text-align: center; padding: 26px 20px">
+        <h2 class="panel-title" style="margin-bottom: 6px">Waiting for trader consent code</h2>
+        <p style="margin: 0 auto; max-width: 560px; color: var(--text-secondary)">
+          Ask the trader to dial option 3, Share my record, then enter the 6-digit code above. Codes work once and expire in 24 hours.
+        </p>
+      </section>
+
+      <!-- Non-interactive greyed-out Preview -->
+      <section id="lender-preview" class="preview-section" aria-hidden="true">
+        <p class="preview-label">Preview</p>
+        <div class="grid-3">
+          <article class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Verified tax payments</h3>
+              <span class="mono" style="font-size: 0.85rem; color: var(--text-muted)">ZRA</span>
+            </div>
+            <div style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 10px">
+              Monthly ZRA remittances, filing timeliness, and receipt references.
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th class="num-col">Paid</th>
+                  <th style="text-align: right">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">Nov</td>
+                  <td class="num-col">K195.00</td>
+                  <td style="text-align: right">On time</td>
+                </tr>
+                <tr>
+                  <td class="mono">Oct</td>
+                  <td class="num-col">K210.00</td>
+                  <td style="text-align: right">On time</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Wallet-reported sales</h3>
+              <span class="mono" style="font-size: 0.85rem; color: var(--text-muted)">Zamtel</span>
+            </div>
+            <div style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 10px">
+              Incoming digital wallet payments and 5% tax savings routed through Zamtel.
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th class="num-col">Inflow</th>
+                  <th class="num-col">5% Saved</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">2026-12-01</td>
+                  <td class="num-col">K100.00</td>
+                  <td class="num-col">K5.00</td>
+                </tr>
+                <tr>
+                  <td class="mono">2026-11-30</td>
+                  <td class="num-col">K200.00</td>
+                  <td class="num-col">K10.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Trader-reported cash sales</h3>
+              <span class="mono" style="font-size: 0.85rem; color: var(--text-muted)">USSD</span>
+            </div>
+            <div style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 10px">
+              Daily cash sales entered by the trader via USSD option 1.
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th class="num-col">Sales</th>
+                  <th class="num-col">5% Saved</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">2026-12-01</td>
+                  <td class="num-col">K300.00</td>
+                  <td class="num-col">K15.00</td>
+                </tr>
+                <tr>
+                  <td class="mono">2026-11-29</td>
+                  <td class="num-col">K250.00</td>
+                  <td class="num-col">K12.50</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <div id="lender-result" style="display: none; flex-direction: column; gap: 18px">
+        <!-- Trader Header + Decision Card -->
+        <section class="panel" aria-label="Loan eligibility decision">
+          <div class="panel-header" style="margin-bottom: 12px">
+            <div>
+              <p class="panel-kicker">Consent Verified &amp; Logged</p>
+              <h2 id="res-trader-name" class="panel-title" style="font-size: 1.4rem">Trader Name</h2>
+            </div>
+            <div id="res-viewed-meta" class="meta-line mono"></div>
+          </div>
+
+          <div id="res-trader-meta" class="meta-line" style="margin-bottom: 16px"></div>
+
+          <div id="decision-banner" class="status-box ok" style="margin-bottom: 14px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px">
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700; margin-bottom: 4px">
+                  Loan Eligibility Decision (Visible Rule: Approve up to K2,000 if 3+ consecutive on-time months &amp; no flagged withdrawal)
+                </div>
+                <div id="decision-verdict" style="font-size: 1.3rem; font-weight: 800"></div>
+              </div>
+              <div id="decision-limit" class="mono" style="font-size: 1.45rem; font-weight: 800"></div>
+            </div>
+          </div>
+
+          <!-- Credit Score Card -->
+          <div id="credit-score-card" class="status-box info" style="margin-bottom: 14px; display: none">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+              <div>
+                <div style="font-size: 0.84rem; font-weight: 700; margin-bottom: 4px; color: var(--navy-900)">AI Credit Score</div>
+                <div id="credit-score-value" style="font-size: 2.5rem; font-weight: 800; color: var(--navy-900)"></div>
+                <div id="credit-score-tier" style="font-size: 0.9rem; color: var(--text-secondary)"></div>
+                <div id="credit-score-rate" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px"></div>
+              </div>
+              <div id="credit-score-factors" style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.75rem; color: var(--text-secondary)">
+                <!-- Factors rendered dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Eligibility Rule Condition</th>
+                  <th>Observed Record</th>
+                  <th style="text-align: right">Result</th>
+                </tr>
+              </thead>
+              <tbody id="decision-conditions-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Two Clearly Labeled Blocks: VERIFIED vs SELF-REPORTED -->
+        <section class="grid-2" aria-label="Verified and self-reported blocks">
+          <article class="panel">
+            <p class="panel-kicker" style="color: var(--green-700)">Block A</p>
+            <div class="panel-header">
+              <h2 class="panel-title">VERIFIED (payment record)</h2>
+              <span id="verified-months-summary" class="mono" style="font-weight: 700; color: var(--navy-900)"></span>
+            </div>
+
+            <div class="grid-2" style="gap: 12px; margin-bottom: 14px">
+              <div style="padding: 10px 12px; background: var(--bg-canvas); border-radius: 10px">
+                <div style="font-size: 0.84rem; color: var(--text-muted)">Total ZRA Remitted</div>
+                <div id="verified-total-paid" class="mono" style="font-size: 1.35rem; font-weight: 800">K0</div>
+              </div>
+              <div style="padding: 10px 12px; background: var(--bg-canvas); border-radius: 10px">
+                <div style="font-size: 0.84rem; color: var(--text-muted)">Months Paid On Time</div>
+                <div id="verified-ontime-count" class="mono" style="font-size: 1.35rem; font-weight: 800">0 of 0</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>ZRA Reference</th>
+                    <th class="num-col">Amount Paid</th>
+                    <th style="text-align: right">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="verified-payments-body"></tbody>
+              </table>
+            </div>
+
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px">
+              <button id="zra-crosscheck-btn" type="button" class="btn btn-outline-dark" style="min-height: 38px; padding: 6px 14px; font-size: 0.88rem">
+                Verify with ZRA Portal
+              </button>
+              <a id="zra-portal-link" href="/zra" style="font-size: 0.9rem; font-weight: 700; color: var(--orange-600); text-decoration: none">
+                Open ZRA record &rarr;
+              </a>
+            </div>
+            <div id="zra-crosscheck-status" class="status-box ok" style="display: none; margin-top: 12px; font-size: 0.9rem"></div>
+          </article>
+
+          <article class="panel">
+            <p class="panel-kicker">Block B</p>
+            <div class="panel-header">
+              <h2 class="panel-title">SELF-REPORTED BY TRADER</h2>
+              <span id="self-pot-summary" class="mono" style="font-weight: 700; color: var(--navy-900)"></span>
+            </div>
+
+            <div class="grid-2" style="gap: 12px; margin-bottom: 14px">
+              <div style="padding: 10px 12px; background: var(--bg-canvas); border-radius: 10px">
+                <div style="font-size: 0.84rem; color: var(--text-muted)">Daily Sales Entered</div>
+                <div id="self-total-sales" class="mono" style="font-size: 1.35rem; font-weight: 800">K0</div>
+              </div>
+              <div style="padding: 10px 12px; background: var(--bg-canvas); border-radius: 10px">
+                <div style="font-size: 0.84rem; color: var(--text-muted)">Current Tax Savings</div>
+                <div id="self-pot-balance" class="mono" style="font-size: 1.35rem; font-weight: 800">K0</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th class="num-col">Sales Entered</th>
+                    <th class="num-col">5% Saved</th>
+                  </tr>
+                </thead>
+                <tbody id="self-sales-body"></tbody>
+              </table>
+            </div>
+
+            <div id="withdrawals-section" style="margin-top: 14px; display: none">
+              <h3 style="margin: 0 0 8px; font-size: 0.96rem; color: var(--red-700)">Flagged Early Withdrawals</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Flagged Month</th>
+                      <th class="num-col">Amount Released</th>
+                    </tr>
+                  </thead>
+                  <tbody id="withdrawals-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <footer class="sandbox-footer">
+      <span class="sandbox-notice">Sandbox: Zamtel Money, ZRA payment and return filing are simulated.</span>
+      <span class="meta-line">Every view is logged and visible to the trader</span>
+    </footer>
+
+    <script src="/layout.js"></script>
+    <script src="/common.js"></script>
+    <script src="/lender.js"></script>
+  </body>
+</html>

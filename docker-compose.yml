@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: clearpot-postgres
+    environment:
+      POSTGRES_DB: clearpot
+      POSTGRES_USER: clearpot
+      POSTGRES_PASSWORD: clearpot2024
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clearpot -d clearpot"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - clearpot-network
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: clearpot-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@clearpot.com
+      PGADMIN_DEFAULT_PASSWORD: clearpot2024
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+      - ./pgadmin-servers.json:/pgadmin4/servers.json
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - clearpot-network
+
+volumes:
+  postgres-data:
+  pgadmin-data:
+
+networks:
+  clearpot-network:
+    driver: bridge

@@ -1,0 +1,6 @@
+{
+  "name": "ClearPot",
+  "description": "USSD turnover tax set-aside pot and consent-based credit record prototype for small Zambian traders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

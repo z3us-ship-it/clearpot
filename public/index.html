@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClearPot — USSD Turnover Tax Pot &amp; Consent Credit Record</title>
+    <meta
+      name="description"
+      content="Production-ready platform enabling Zambian traders to set aside 5% turnover tax via USSD, build verified payment records, and unlock credit with AI-powered scoring. Multi-language support (English, Bemba, Nyanja). PostgreSQL-ready with pgAdmin."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero-bg"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Production Ready v1.0.0</span>
+        </div>
+        <h1 class="hero-title">
+          Turn Daily USSD Tax Set-Asides Into
+          <span class="hero-accent">Verified Credit Readiness</span>
+        </h1>
+        <p class="hero-subtitle">
+          Zambian market traders set aside 5% of daily sales via USSD (*789#), build a ZRA-verified payment record,
+          and unlock micro-loans with AI-powered credit scoring — all in their language (English, Bemba, Nyanja).
+        </p>
+        <div class="hero-actions">
+          <a href="/phone" class="btn btn-primary btn-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="6" y="2" width="12" height="20" rx="2" />
+              <line x1="12" y1="18" x2="12.01" y2="18" />
+            </svg>
+            Try USSD Simulator
+          </a>
+          <a href="/lender" class="btn btn-outline-light btn-lg">View Lender Portal</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-value" data-count="18">0</span>
+            <span class="stat-label">Active Traders</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" data-count="1694">0</span>
+            <span class="stat-label">Weekly Tax Set-Aside (K)</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" data-count="88">0</span>
+            <span class="stat-label">On-Time Payment Rate (%)</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" data-count="3">0</span>
+            <span class="stat-label">Languages Supported</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Core Features -->
+    <main class="container">
+      <section class="page-header">
+        <div>
+          <h2 class="page-title">Four Integrated Views, One Shared Database</h2>
+          <p class="page-subtitle">
+            Real-time synchronization across all interfaces via Server-Sent Events. PostgreSQL-ready for production deployment.
+          </p>
+        </div>
+      </section>
+
+      <section class="grid-4" aria-label="Core platform views">
+        <article class="panel feature-panel">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="6" y="2" width="12" height="20" rx="2" />
+              <path d="M6 12h12" />
+              <path d="M12 8v8" />
+            </svg>
+          </div>
+          <p class="panel-kicker">01. Trader Experience</p>
+          <div class="panel-header">
+            <h3 class="panel-title">Phone USSD Simulator</h3>
+            <span class="mono">/phone</span>
+          </div>
+          <ul class="feature-list">
+            <li>Dial <kbd>*789#</kbd> on 0977 000 000</li>
+            <li>Multi-language: EN / Bemba / Nyanja</li>
+            <li>Set aside 5% tax (K5 per K100)</li>
+            <li>Check tax status &amp; pot balance</li>
+            <li>Generate single-use 6-digit lender code</li>
+            <li>Early withdrawal with compliance flagging</li>
+          </ul>
+          <a href="/phone" class="btn btn-primary btn-block">Open Simulator</a>
+        </article>
+
+        <article class="panel feature-panel">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
+          </div>
+          <p class="panel-kicker">02. Credit Consent</p>
+          <div class="panel-header">
+            <h3 class="panel-title">Lender Verification Portal</h3>
+            <span class="mono">/lender</span>
+          </div>
+          <ul class="feature-list">
+            <li>Enter trader's 6-digit consent code</li>
+            <li>Verified ZRA payments (separate from self-reported)</li>
+            <li>AI credit score (300–850) with risk tier</li>
+            <li>Visible K2,000 loan eligibility rule</li>
+            <li>3+ consecutive on-time months required</li>
+            <li>No flagged early withdrawals</li>
+          </ul>
+          <a href="/lender" class="btn btn-navy btn-block">Open Lender Portal</a>
+        </article>
+
+        <article class="panel feature-panel">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="21" x2="21" y2="21" />
+              <line x1="6" y1="18" x2="6" y2="10" />
+              <line x1="10" y1="18" x2="10" y2="10" />
+              <line x1="14" y1="18" x2="14" y2="10" />
+              <line x1="18" y1="18" x2="18" y2="10" />
+              <polygon points="12 2 2 7 22 7 12 2" />
+            </svg>
+          </div>
+          <p class="panel-kicker">03. Tax Authority View</p>
+          <div class="panel-header">
+            <h3 class="panel-title">ZRA Aggregate Dashboard</h3>
+            <span class="mono">/zra</span>
+          </div>
+          <ul class="feature-list">
+            <li>Compliance KPIs across Lusaka markets</li>
+            <li>Sector breakdown (7 sectors)</li>
+            <li>Monthly remittance trends</li>
+            <li>Taxpayer registry with credit scores</li>
+            <li>Follow-up queue for late payers</li>
+            <li>TPIN/Name/Reference lookup</li>
+          </ul>
+          <a href="/zra" class="btn btn-outline-dark btn-block">Open ZRA Dashboard</a>
+        </article>
+
+        <article class="panel feature-panel">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="6" width="20" height="14" rx="2" />
+              <path d="M16 14h2" />
+              <path d="M2 10h20" />
+            </svg>
+          </div>
+          <p class="panel-kicker">04. Mobile Money Rail</p>
+          <div class="panel-header">
+            <h3 class="panel-title">Zamtel Money Dashboard</h3>
+            <span class="mono">/zamtel</span>
+          </div>
+          <ul class="feature-list">
+            <li>Active tax-pot wallets (18 traders)</li>
+            <li>7-day transaction volume chart</li>
+            <li>Top 10 savers leaderboard</li>
+            <li>Monthly savings trends per wallet</li>
+            <li>Live customer payment feed</li>
+            <li>Simulate customer payments for demo</li>
+          </ul>
+          <a href="/zamtel" class="btn btn-outline-dark btn-block">Open Zamtel Dashboard</a>
+        </article>
+      </section>
+
+      <!-- New Features Section -->
+      <section class="page-header" style="margin-top: 32px;">
+        <div>
+          <h2 class="page-title">Production-Ready Features</h2>
+          <p class="page-subtitle">
+            Built for scale with PostgreSQL, Docker, and enterprise-grade observability.
+          </p>
+        </div>
+      </section>
+
+      <section class="grid-3" aria-label="Production features">
+        <article class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Multi-Language USSD</h3>
+          </div>
+          <p style="color: var(--text-secondary); margin-bottom: 16px;">
+            Full support for English, Bemba, and Nyanja. Traders select language at registration; USSD menus,
+            confirmations, and help text adapt automatically.
+          </p>
+          <div class="lang-tags">
+            <span class="lang-tag">English</span>
+            <span class="lang-tag">Bemba</span>
+            <span class="lang-tag">Nyanja</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">AI Credit Scoring</h3>
+          </div>
+          <p style="color: var(--text-secondary); margin-bottom: 16px;">
+            Proprietary 300–850 score weighing payment history (35%), consecutive months (20%), savings discipline (15%),
+            pot ratio (15%), withdrawal behavior (10%), market stability (5%). Outputs risk tier (A–E) and rate guidance.
+          </p>
+          <div class="score-tiers">
+            <span class="tier tier-a" title="Excellent: 12-15%">A</span>
+            <span class="tier tier-b" title="Good: 16-19%">B</span>
+            <span class="tier tier-c" title="Fair: 20-24%">C</span>
+            <span class="tier tier-d" title="Poor: 25-29%">D</span>
+            <span class="tier tier-e" title="High Risk: 30%+">E</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">PostgreSQL + pgAdmin</h3>
+          </div>
+          <p style="color: var(--text-secondary); margin-bottom: 16px;">
+            Zero-downtime migration from SQLite to PostgreSQL. Docker Compose spins up Postgres 16 + pgAdmin 4.
+            Connection pooling, WAL mode, automated migrations, and pre-configured pgAdmin server definitions.
+          </p>
+          <div class="tech-badges">
+            <span class="tech-badge">PostgreSQL 16</span>
+            <span class="tech-badge">pgAdmin 4</span>
+            <span class="tech-badge">Docker Compose</span>
+            <span class="tech-badge">Connection Pool</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Real-Time SSE</h3>
+          </div>
+          <p style="color: var(--text-secondary); margin-bottom: 16px;">
+            Server-Sent Events push live updates across all views instantly. USSD set-aside → Zamtel feed updates,
+            lender view → ZRA dashboard refreshes, withdrawal → credit score recalculates. Zero polling overhead.
+          </p>
+          <div class="tech-badges">
+            <span class="tech-badge">EventStream</span>
+            <span class="tech-badge">Auto-Reconnect</span>
+            <span class="tech-badge">Typed Events</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Analytics API</h3>
+          </div>
+          <p style="color: var(--text-secondary); margin-bottom: 16px;">
+            <code>GET /api/analytics/overview</code> returns platform-wide KPIs: credit score distribution, market share,
+            sector breakdown, monthly trader growth. Ready for BI tools or custom dashboards.
+          </p>
+          <div class="tech-badges">
+            <span class="tech-badge">RESTful</span>
+            <span class="tech-badge">JSON</span>
+            <span class="tech-badge">CORS Ready</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Webhook System</h3>
+          </div>
+          <p style="color: var(--text-secondary); margin-bottom: 16px;">
+            Register callbacks for <code>ussd_setaside</code>, <code>lender_view</code>, <code>demo_reset</code>,
+            <code>zamtel_payment</code> events. HMAC-signed payloads, retry with exponential backoff, delivery logs.
+          </p>
+          <div class="tech-badges">
+            <span class="tech-badge">HMAC Signed</span>
+            <span class="tech-badge">Retry Logic</span>
+            <span class="tech-badge">Event Filtering</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- API Documentation Preview -->
+      <section class="page-header" style="margin-top: 32px;">
+        <div>
+          <h2 class="page-title">Developer Experience</h2>
+          <p class="page-subtitle">
+            Complete API documentation, health checks, and one-command Docker deployment.
+          </p>
+        </div>
+      </section>
+
+      <section class="grid-2" aria-label="Developer tools">
+        <article class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">API Reference</h3>
+            <span class="mono">/api/docs</span>
+          </div>
+          <pre class="code-block"><code>GET  /api/traders
+GET  /api/trader/:phone
+POST /api/lender/verify
+GET  /api/zra/dashboard
+GET  /api/zra/verify
+GET  /api/zamtel/dashboard
+POST /api/zamtel/simulate-payment
+GET  /api/zamtel/verify
+GET  /api/analytics/overview
+POST /api/webhooks/register
+GET  /health
+GET  /api/events (SSE)
+POST /api/reset</code></pre>
+          <a href="/api/docs" class="btn btn-outline-dark btn-block" target="_blank">View Full API Docs</a>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">One-Command Deploy</h3>
+            <span class="mono">docker-compose up -d</span>
+          </div>
+          <pre class="code-block"><code># Start PostgreSQL + pgAdmin
+docker-compose up -d
+
+# Access pgAdmin at http://localhost:5050
+# Email: admin@clearpot.com
+# Password: clearpot2024
+
+# Server auto-detects DATABASE_URL
+# Falls back to SQLite if not set</code></pre>
+          <a href="https://github.com" class="btn btn-primary btn-block" target="_blank">View on GitHub</a>
+        </article>
+      </section>
+
+      <!-- Demo Script -->
+      <section class="page-header" style="margin-top: 32px;">
+        <div>
+          <h2 class="page-title">5-Minute Demo Script</h2>
+        </div>
+      </section>
+
+      <section class="grid-2" aria-label="Demo steps">
+        <article class="panel">
+          <h4 style="margin: 0 0 12px; color: var(--navy-900)">1. Register &amp; Set Aside</h4>
+          <ol class="demo-steps">
+            <li>Open <a href="/phone">/phone</a></li>
+            <li>Dial <kbd>*789#</kbd></li>
+            <li>Enter TPIN <kbd>1004829103</kbd> (Mutinta Banda)</li>
+            <li>Create 4-digit PIN</li>
+            <li>Choose <kbd>1</kbd> → Enter <kbd>500</kbd> → Confirm</li>
+            <li>See: <span class="text-ok">"Saved! K25.00 added"</span></li>
+          </ol>
+        </article>
+        <article class="panel">
+          <h4 style="margin: 0 0 12px; color: var(--navy-900)">2. Check Status &amp; Share</h4>
+          <ol class="demo-steps">
+            <li>Dial <kbd>*789#</kbd> again</li>
+            <li>Choose <kbd>2</kbd> → See <span class="text-ok">"On track: 3 of 3 months"</span></li>
+            <li>Choose <kbd>3</kbd> → Enter PIN</li>
+            <li>Get 6-digit code (e.g., <kbd>482917</kbd>)</li>
+          </ol>
+        </article>
+        <article class="panel">
+          <h4 style="margin: 0 0 12px; color: var(--navy-900)">3. Lender Verification</h4>
+          <ol class="demo-steps">
+            <li>Open <a href="/lender">/lender</a></li>
+            <li>Enter the 6-digit code</li>
+            <li>See <span class="text-ok">VERIFIED</span> ZRA payments</li>
+            <li>See <span class="text-ok">SELF-REPORTED</span> daily sales</li>
+            <li>Credit Score: <span class="text-ok">690 (Tier C)</span></li>
+            <li>Loan: <span class="text-ok">APPROVED — Up to K2,000</span></li>
+          </ol>
+        </article>
+        <article class="panel">
+          <h4 style="margin: 0 0 12px; color: var(--navy-900)">4. Authority Dashboards</h4>
+          <ol class="demo-steps">
+            <li>Open <a href="/zra">/zra</a> → 88% on-time rate, 18 traders</li>
+            <li>Open <a href="/zamtel">/zamtel</a> → 18 active wallets, K1,694 weekly</li>
+            <li>Click <kbd>Simulate Payment</kbd> → Live feed updates</li>
+            <li>Click <kbd>Reset Demo</kbd> → Restores seed state</li>
+          </ol>
+        </article>
+      </section>
+    </main>
+
+    <footer class="sandbox-footer">
+      <span class="sandbox-notice">Sandbox: Zamtel Money, ZRA payment and return filing are simulated.</span>
+      <span class="meta-line">
+        Shared SQLite/PostgreSQL database · Real-time SSE · Multi-language · AI Credit Scoring · Docker Ready
+      </span>
+    </footer>
+
+    <script src="/layout.js"></script>
+    <script src="/common.js"></script>
+    <script>
+      // Animate hero stats on load
+      document.addEventListener('DOMContentLoaded', () => {
+        const stats = document.querySelectorAll('.stat-value[data-count]');
+        stats.forEach(stat => {
+          const target = parseInt(stat.dataset.count);
+          let current = 0;
+          const duration = 1500;
+          const step = target / (duration / 16);
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            stat.textContent = Math.floor(current).toLocaleString();
+          }, 16);
+        });
+      });
+    </script>
+
+    <style>
+      /* Hero Section */
+      .hero {
+        position: relative;
+        padding: 60px 0 48px;
+        background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--bg-canvas) 100%);
+        margin: -20px -24px 24px;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          radial-gradient(ellipse 80% 50% at 50% -20%, rgba(234, 88, 12, 0.15) 0%, transparent 70%),
+          radial-gradient(circle at 20% 80%, rgba(34, 197, 94, 0.08) 0%, transparent 50%);
+        pointer-events: none;
+      }
+      .hero-content {
+        position: relative;
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(251, 146, 60, 0.3);
+        border-radius: 100px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #fb923c;
+        margin-bottom: 20px;
+      }
+      .badge-dot {
+        width: 8px; height: 8px; border-radius: 50%; background: #22c55e;
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+      .hero-title {
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        font-weight: 800;
+        line-height: 1.15;
+        color: #ffffff;
+        margin: 0 0 16px;
+        letter-spacing: -0.02em;
+      }
+      .hero-accent {
+        background: linear-gradient(135deg, #fb923c, #fbbf24);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .hero-subtitle {
+        font-size: 1.1rem;
+        color: #cbd5e1;
+        margin: 0 0 28px;
+        max-width: 680px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+      }
+      .btn-lg {
+        min-height: 52px;
+        padding: 14px 28px;
+        font-size: 1.05rem;
+      }
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .stat {
+        padding: 16px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 12px;
+      }
+      .stat-value {
+        display: block;
+        font-size: 2rem;
+        font-weight: 800;
+        color: #fb923c;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.2;
+      }
+      .stat-label {
+        display: block;
+        font-size: 0.75rem;
+        color: #94a3b8;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      /* Feature Panels */
+      .feature-panel {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .feature-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--orange-600), var(--navy-700));
+        color: #fff;
+        margin-bottom: 12px;
+      }
+      .feature-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 16px;
+        flex: 1;
+      }
+      .feature-list li {
+        padding: 6px 0;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .feature-list li:last-child {
+        border-bottom: none;
+      }
+      .feature-list kbd {
+        background: var(--navy-100);
+        border: 1px solid var(--border-subtle);
+        border-radius: 4px;
+        padding: 1px 6px;
+        font-family: inherit;
+        font-size: 0.85em;
+        font-weight: 700;
+        color: var(--navy-800);
+      }
+      .btn-block {
+        width: 100%;
+        margin-top: auto;
+      }
+
+      /* Production Features */
+      .lang-tags, .tech-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .lang-tag, .tech-badge {
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+      .lang-tag {
+        background: var(--navy-100);
+        color: var(--navy-800);
+        border: 1px solid var(--border-subtle);
+      }
+      .tech-badge {
+        background: var(--orange-50);
+        color: var(--orange-700);
+        border: 1px solid var(--orange-200);
+      }
+      .score-tiers {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .tier {
+        flex: 1;
+        text-align: center;
+        padding: 8px;
+        border-radius: 8px;
+        font-weight: 800;
+        font-size: 1rem;
+        color: #fff;
+      }
+      .tier-a { background: linear-gradient(135deg, #15803d, #22c55e); }
+      .tier-b { background: linear-gradient(135deg, #166534, #4ade80); }
+      .tier-c { background: linear-gradient(135deg, #b45309, #fbbf24); }
+      .tier-d { background: linear-gradient(135deg, #c2410c, #fb923c); }
+      .tier-e { background: linear-gradient(135deg, #b91c1c, #ef4444); }
+
+      /* Code Blocks */
+      .code-block {
+        background: #0b182e;
+        border: 1px solid #233b66;
+        border-radius: 10px;
+        padding: 16px;
+        overflow-x: auto;
+        margin: 12px 0;
+      }
+      .code-block code {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.85rem;
+        line-height: 1.7;
+        color: #e2e8f0;
+      }
+
+      /* Demo Steps */
+      .demo-steps {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+      }
+      .demo-steps li {
+        margin-bottom: 8px;
+        line-height: 1.5;
+      }
+      .demo-steps kbd {
+        background: var(--navy-100);
+        border: 1px solid var(--border-subtle);
+        border-radius: 4px;
+        padding: 1px 6px;
+        font-family: inherit;
+        font-size: 0.85em;
+        font-weight: 700;
+        color: var(--navy-800);
+      }
+
+      /* Responsive */
+      @media (max-width: 960px) {
+        .hero-stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .grid-4, .grid-3 {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .hero-stats {
+          grid-template-columns: 1fr;
+        }
+        .hero-actions {
+          flex-direction: column;
+        }
+        .btn-lg {
+          width: 100%;
+        }
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zamtel Money View — ClearPot</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="page-header">
+        <div>
+          <div class="page-title-row">
+            <h1 class="page-title">Zamtel Money View</h1>
+            <span class="role-chip">Zamtel Money Ops</span>
+          </div>
+          <p class="page-subtitle">ClearPot wallet activity and the tax remittances Zamtel processed.</p>
+        </div>
+      </section>
+
+      <section class="grid-4" style="margin-bottom: 18px" aria-label="Zamtel key metrics">
+        <article id="tile-active-wallets" class="kpi-card">
+          <p class="kpi-label">Active wallets</p>
+          <p id="kpi-active-wallets" class="kpi-value">0</p>
+          <p class="kpi-sub">With tax savings activity</p>
+        </article>
+        <article id="tile-weekly-volume" class="kpi-card">
+          <p class="kpi-label">Savings volume (7d)</p>
+          <p id="kpi-weekly-volume" class="kpi-value">K0</p>
+          <p id="kpi-weekly-tx" class="kpi-sub">0 tax savings transactions</p>
+        </article>
+        <article id="tile-new-wallets" class="kpi-card">
+          <p class="kpi-label">New wallets from ClearPot</p>
+          <p id="kpi-new-wallets" class="kpi-value">0</p>
+          <p class="kpi-sub">Joined in last 30 days</p>
+        </article>
+        <article id="tile-current-holdings" class="kpi-card">
+          <p class="kpi-label">Current holdings</p>
+          <p id="kpi-current-holdings" class="kpi-value">K0</p>
+          <p class="kpi-sub">Held for ZRA remittance</p>
+        </article>
+      </section>
+
+      <section class="grid-2" style="margin-bottom: 18px; gap: 18px">
+        <section class="panel" aria-label="7-day tax savings volume">
+          <div class="panel-header">
+            <h2 class="panel-title">7-day tax savings volume</h2>
+            <span class="meta-line">Daily Kwacha saved</span>
+          </div>
+          <div id="weekly-volume-chart"></div>
+        </section>
+        <section class="panel" aria-label="Top savers">
+          <div class="panel-header">
+            <h2 class="panel-title">Top 5 Savers</h2>
+            <span class="meta-line">Highest tax savings holdings</span>
+          </div>
+          <div id="top-savers-list"></div>
+        </section>
+      </section>
+
+      <section class="panel" aria-label="ClearPot wallet ledger">
+        <div class="panel-header">
+          <h2 class="panel-title">Tax savings wallets</h2>
+          <span id="zamtel-table-count" class="meta-line mono">0 wallets</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Wallet</th>
+                <th class="num-col">Savings volume (7d)</th>
+                <th>Last remittance</th>
+                <th>Last activity</th>
+              </tr>
+            </thead>
+            <tbody id="zamtel-wallets-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sandbox-footer">
+      <span class="sandbox-notice">Sandbox: Zamtel Money, ZRA payment and return filing are simulated.</span>
+      <div class="reset-link-bar">
+        <button id="reset-demo-btn" type="button" class="link-reset">Reset demo data</button>
+        <span id="reset-confirm-box" class="reset-confirm" hidden>
+          <span>Reset all demo data?</span>
+          <button id="reset-confirm-yes" type="button" class="btn-link-danger">Confirm</button>
+          <button id="reset-confirm-no" type="button" class="link-reset">Cancel</button>
+        </span>
+      </div>
+    </footer>
+
+    <script src="/layout.js"></script>
+    <script src="/common.js"></script>
+    <script src="/zamtel.js"></script>
+  </body>
+</html>
